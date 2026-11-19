@@ -191,7 +191,7 @@
             @if (Model.PiecesExistantes.Count > 0) { <h6>Nouvelles pièces</h6> }
             <ul class="list-group mb-3" id="listePieces"></ul>
             <div class="border rounded p-3 bg-light">
-                <div class="row g-3 align-items-end">
+                <div class="row g-3 align-items-start">
                     <div class="col-md-5">
                         <label class="form-label" for="pjFichier">Fichier</label>
                         <div id="zoneFichier">
@@ -216,6 +216,7 @@
                         <input type="text" id="pjPrecision" class="form-control" maxlength="100" />
                     </div>
                     <div class="col-md-1">
+                        <label class="form-label d-none d-md-block" aria-hidden="true">&nbsp;</label>
                         <button type="button" id="btnAjouterPj" class="btn btn-mh w-100" disabled>Ajouter</button>
                     </div>
                 </div>
