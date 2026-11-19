@@ -1,4 +1,8 @@
-﻿<!DOCTYPE html>
+﻿@{
+    var version = System.Reflection.Assembly.GetEntryAssembly()?.GetName().Version?.ToString(3);
+}
+
+<!DOCTYPE html>
 <html lang="fr">
 <head>
     <meta charset="utf-8" />
@@ -119,7 +123,7 @@
     </div>
 
     <footer class="footer-mh">
-        &copy; @DateTime.Now.Year - <span class="fw-semibold">Mâcon Habitat</span> - Plaintes
+        &copy; @DateTime.Now.Year - <span class="fw-semibold">Mâcon Habitat</span> - Plaintes - Version @version
     </footer>
     <script src="~/lib/jquery/dist/jquery.min.js"></script>
     <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
