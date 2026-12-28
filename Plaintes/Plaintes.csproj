@@ -6,12 +6,13 @@
     <ImplicitUsings>enable</ImplicitUsings>
     <UserSecretsId>05477b9b-6010-4e98-89bb-9b8d10e7ced7</UserSecretsId>
     <DockerDefaultTargetOS>Linux</DockerDefaultTargetOS>
-	<Version>1.0.0</Version>
+	<Version>1.1.0</Version>
   </PropertyGroup>
 
   <ItemGroup>
     <!-- Le modèle Word n'est pas publié par défaut : sans cette ligne, l'export échoue dans l'image -->
     <None Update="Templates\TemplatePlainte.docx" CopyToPublishDirectory="PreserveNewest" />
+    <None Update="Templates\TemplatePlainteSigned.docx" CopyToPublishDirectory="PreserveNewest" />
   </ItemGroup>
 
   <ItemGroup>

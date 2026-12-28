@@ -286,10 +286,11 @@ namespace Plaintes.Services
         /// Fonction qui va remplir le template d'une plainte par les valeurs attendues puis regénérer le docx
         /// </summary>
         /// <param name="valeurs">Valeurs de chaque champ du template plainte</param>
+        /// <param name="signe">Vrai pour utiliser le template signé</param>
         /// <returns>Les octets du fichier</returns>
-        public async Task<byte[]> createPlainteFile(Dictionary<string, string> valeurs)
+        public async Task<byte[]> createPlainteFile(Dictionary<string, string> valeurs, bool signe = false)
         {
-            string path = _config["ModelePlainte"];
+            string path = _config[signe ? "ModelePlainteSigne" : "ModelePlainte"];
             using var ms = new MemoryStream();
             using (var fs = File.OpenRead(path))
                 fs.CopyTo(ms);

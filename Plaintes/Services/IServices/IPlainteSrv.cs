@@ -7,7 +7,7 @@ namespace Plaintes.Services.IServices
     {
         Task<PagedResult<Plainte>> getPlaintesWithFilters(PlainteFiltres filtres, string tri, string sens, int pageNumber, int pageSize);
         Task<DossiersExport> GetPlaintesPourExport(PlainteFiltres filtres, string tri, string sens);
-        Task<byte[]> createPlainteFile(Dictionary<string, string> valeurs);
+        Task<byte[]> createPlainteFile(Dictionary<string, string> valeurs, bool signe = false);
         Task<Dictionary<string, string>> getValuesForPlainteFile(Plainte plainte);
         Task<bool> createPlainte(CreatePlainteViewModel model, string userEmail);
         Task<bool> updatePlainte(CreatePlainteViewModel model);

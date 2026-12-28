@@ -497,7 +497,8 @@
                                             <li><a class="dropdown-item" href="@Url.Content($"~/Dossiers/{p.NumPlainte}/update")">Modifier</a></li>
                                         }
                                         @* data-action="telecharger" : le téléchargement passe par le modal de _TelechargementModal.cshtml *@
-                                        <li><a class="dropdown-item" data-action="telecharger" data-nom="plainte-@(p.NumPlainte).pdf" href="@Url.Content($"~/Dossiers/{p.NumPlainte}/download-pdf")">Télécharger (PDF)</a></li>
+                                        <li><a class="dropdown-item" data-action="telecharger" data-nom="plainte-@(p.NumPlainte)-signee.pdf" href="@Url.Content($"~/Dossiers/{p.NumPlainte}/download-pdf?signe=true")">Télécharger signé (PDF)</a></li>
+                                        <li><a class="dropdown-item" data-action="telecharger" data-nom="plainte-@(p.NumPlainte).pdf" href="@Url.Content($"~/Dossiers/{p.NumPlainte}/download-pdf")">Télécharger non signé (PDF)</a></li>
                                         @if (peutModifier)
                                         {
                                             <li><hr class="dropdown-divider"></li>
@@ -788,9 +789,11 @@
 
             // Colonne dont le bord droit est sous la souris (null si la souris n'est pas sur un trait vertical)
             function colonneSous(e) {
+                if (e.target.closest('.dropdown-menu')) return null;       // menu Actions ouvert : il déborde de sa cellule
                 const cellule = e.target.closest('th, td');
                 if (!cellule || !table.contains(cellule) || cellule.colSpan > 1) return null;
                 const r = cellule.getBoundingClientRect();
+                if (e.clientX < r.left || e.clientX > r.right) return null;  // souris hors de la cellule (élément qui en déborde)
                 if (r.right - e.clientX <= MARGE) return cellule.cellIndex;
                 if (e.clientX - r.left <= MARGE && cellule.cellIndex > 0) return cellule.cellIndex - 1;   // bord gauche = bord droit de la précédente
                 return null;

@@ -397,12 +397,13 @@ namespace Plaintes.Controllers
         /// Action qui permet de télécharger la plainte avec ses pièces jointes.
         /// </summary>
         /// <param name="id"></param>
+        /// <param name="signe">Vrai pour générer la plainte avec le template signé</param>
         /// <param name="export"></param>
         /// <param name="ct"></param>
         /// <returns></returns>
         [Authorize]
         [Route("{id:int}/download-pdf")]
-        public async Task<IActionResult> TelechargerPlaintePdf(int id, [FromServices] IExportPlainteSrv export, CancellationToken ct)
+        public async Task<IActionResult> TelechargerPlaintePdf(int id, bool signe, [FromServices] IExportPlainteSrv export, CancellationToken ct)
         {
             // On récupère la plainte avec ses relations nécessaires pour générer le PDF.
             var plainte = await _context.Plaintes
@@ -421,7 +422,7 @@ namespace Plaintes.Controllers
             try
             {
                 // Plainte convertie en PDF suivie de ses pièces jointes.
-                var resultat = await export.ExporterPdfAsync(plainte, ct);
+                var resultat = await export.ExporterPdfAsync(plainte, signe, ct);
 
                 // On log les pièces jointes qui n'ont pas pu être ajoutées au pdf final
                 if (resultat.NonJointes.Count > 0)

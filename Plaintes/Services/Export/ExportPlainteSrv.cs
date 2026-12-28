@@ -5,7 +5,7 @@ namespace Plaintes.Services.Export
 {
     public interface IExportPlainteSrv
     {
-        Task<ResultatAssemblage> ExporterPdfAsync(Plainte plainte, CancellationToken ct = default);
+        Task<ResultatAssemblage> ExporterPdfAsync(Plainte plainte, bool signe = false, CancellationToken ct = default);
     }
 
     public class ExportPlainteSrv : IExportPlainteSrv
@@ -30,10 +30,11 @@ namespace Plaintes.Services.Export
         /// Fonction globale qui permet d'exporter un objet plainte en pdf complet avec le dépôt de plainte et ses pièces jointes associées
         /// </summary>
         /// <param name="plainte">Plainte à générer</param>
+        /// <param name="signe">Vrai pour utiliser le template signé</param>
         /// <param name="ct">Token d'annulation</param>
         /// <returns>Octets du pdf sous forme de record et la liste des pièces non jointes dans un même objet</returns>
         /// <exception cref="InvalidOperationException">Erreur qui indique que l'opération demandée ne peut pas être exécutée</exception>
-        public async Task<ResultatAssemblage> ExporterPdfAsync(Plainte plainte, CancellationToken ct = default)
+        public async Task<ResultatAssemblage> ExporterPdfAsync(Plainte plainte, bool signe = false, CancellationToken ct = default)
         {
             ArgumentNullException.ThrowIfNull(plainte);
 
@@ -42,7 +43,7 @@ namespace Plaintes.Services.Export
                 ?? throw new InvalidOperationException("Impossible de construire les valeurs du modèle de plainte.");
 
             // On crée notre fichier de plainte en ajoutant les informations dans notre template et en récupèrant les octets du fichier .docx
-            var docx = await _plainteSrv.createPlainteFile(valeurs);
+            var docx = await _plainteSrv.createPlainteFile(valeurs, signe);
             // On démarre la conversion de notre .docx en .pdf
             var tachePlainte = _convertisseur.ConvertirEnPdfAsync(docx, ".docx", ct);
 
